@@ -10,6 +10,7 @@ import { ReviewsModule } from './modules/reviews/reviews.module.js';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { PublicApiModule } from './modules/public-api/public-api.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
+import { AccessManagementModule } from './modules/access-management/access-management.module.js';
 
 @Module({
   imports: [
@@ -28,7 +29,8 @@ import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
     ReviewCollectionModule,
     ReviewsModule,
     PublicApiModule,
-    OnboardingModule
+    OnboardingModule,
+    AccessManagementModule
   ],
   controllers: [AppController],
   providers: [AppService],

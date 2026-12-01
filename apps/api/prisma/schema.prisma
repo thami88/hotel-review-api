@@ -67,6 +67,7 @@ model HotelMembership {
   userId    String    @db.Uuid
   role      HotelRole @default(ADMIN)
   isActive  Boolean   @default(true)
+  version   Int       @default(1)
   createdAt DateTime  @default(now()) @db.Timestamptz(3)
   updatedAt DateTime  @updatedAt @db.Timestamptz(3)
 
@@ -74,7 +75,7 @@ model HotelMembership {
   user  User  @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@unique([hotelId, userId])
-  @@index([userId])
+  @@index([userId, hotelId, createdAt, id])
 }
 
 model ReviewInvitation {

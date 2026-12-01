@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
@@ -10,6 +11,8 @@ import type { OnboardingResult } from "../types";
 const inputClass = "mt-1 block w-full rounded-lg border p-3";
 
 export function HotelOnboardingForm({ hotelId }: { hotelId?: string }) {
+  const router = useRouter();
+
   const [result, setResult] = useState<OnboardingResult | null>(null);
   const [pending, setPending] = useState(false);
   const [revoked, setRevoked] = useState(false);
@@ -46,6 +49,9 @@ export function HotelOnboardingForm({ hotelId }: { hotelId?: string }) {
       setResult(data);
       setRevoked(false);
       setCopyMessage("");
+
+      // Refresh the server-rendered invitation list after creation.
+      router.refresh();
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         window.location.replace("/login");
@@ -96,6 +102,9 @@ export function HotelOnboardingForm({ hotelId }: { hotelId?: string }) {
 
       setRevoked(true);
       setCopyMessage("");
+
+      // Refresh the server-rendered invitation list after revocation.
+      router.refresh();
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) {
         window.location.replace("/login");

@@ -29,6 +29,15 @@ export default async function HotelDashboardPage({
 
       <p className="mt-2 text-slate-600">Hotel dashboard</p>
 
+      {user.platformRole === "SUPER_ADMIN" && (
+        <Link
+          href={`/dashboard/hotels/${hotel.id}/administrators`}
+          className="underline"
+        >
+          Manage administrators
+        </Link>
+      )}
+
       {hotel.isActive && !hotel.deletedAt && (
         <div className="mt-8">
           <CreateInvitation hotelId={hotel.id} />
