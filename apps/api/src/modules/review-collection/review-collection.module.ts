@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerGuard } from '@nestjs/throttler';
 
 import { DatabaseModule } from '../../database/database.module.js';
 import {
@@ -9,15 +9,7 @@ import {
 import { ReviewCollectionService } from './review-collection.service.js';
 
 @Module({
-  imports: [
-    DatabaseModule,
-    ThrottlerModule.forRoot([
-      {
-        ttl: 60_000,
-        limit: 60,
-      },
-    ]),
-  ],
+  imports: [DatabaseModule],
   controllers: [ReviewInvitationsController, GuestReviewsController],
   providers: [ReviewCollectionService, ThrottlerGuard],
 })

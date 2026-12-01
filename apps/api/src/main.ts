@@ -7,6 +7,8 @@ import { json, urlencoded } from 'express';
 
 import { AppModule } from './app.module.js';
 import { AuthService } from './modules/auth/auth.service.js';
+import type { Request, RequestHandler } from 'express';
+import { CorsOptionsDelegate } from '@nestjs/common/internal';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -18,15 +20,53 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  app.enableCors({
-    origin: config.getOrThrow<string>('WEB_ORIGIN'),
-    credentials: true,
-  });
+  // app.enableCors({
+  //   origin: config.getOrThrow<string>('WEB_ORIGIN'),
+  //   credentials: true,
+  // });
+  const corsOptions: CorsOptionsDelegate<Request> = (request, callback) => {
+    const isPublicApi = request.path.startsWith('/v1/public/');
+
+    if (isPublicApi) {
+      callback(null, {
+        origin: '*',
+        credentials: false,
+        methods: ['GET', 'HEAD', 'OPTIONS'],
+        exposedHeaders: ['Retry-After'],
+      });
+      return;
+    }
+
+    callback(null, {
+      origin: config.getOrThrow<string>('WEB_ORIGIN'),
+      credentials: true,
+      methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    });
+  };
+
+  const publicResponseHeaders: RequestHandler = (_request, response, next) => {
+    response.setHeader('Cache-Control', 'no-store');
+    next();
+  };
+
+  app.use('/v1/public', publicResponseHeaders);
+
+  app.enableCors(corsOptions);
 
   // Express 5 route syntax.
   const expressApp = app.getHttpAdapter().getInstance();
 
-  expressApp.all('/api/auth/*splat', toNodeHandler(auth.instance));
+  // expressApp.all('/api/auth/*splat', toNodeHandler(auth.instance));
+  const authHandler = toNodeHandler(auth.instance);
+
+  const authWithClientIp: RequestHandler = (request, response) => {
+    // Replace any value supplied by the caller.
+    request.headers['x-auth-client-ip'] = request.socket.remoteAddress ?? '';
+
+    return authHandler(request, response);
+  };
+
+  expressApp.all('/api/auth/*splat', authWithClientIp);
 
   // Register these AFTER the authentication handler.
   app.use(json({ limit: '100kb' }));

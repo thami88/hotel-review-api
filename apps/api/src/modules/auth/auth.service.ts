@@ -38,6 +38,9 @@ export class AuthService {
         database: {
           generateId: () => randomUUID(),
         },
+        ipAddress: {
+          ipAddressHeaders: ['x-auth-client-ip'],
+        },
       },
 
       session: {

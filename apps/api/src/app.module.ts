@@ -7,17 +7,26 @@ import { AuthModule } from './modules/auth/auth.module.js';
 import { HotelsModule } from './modules/hotels/hotels.module.js';
 import { ReviewCollectionModule } from './modules/review-collection/review-collection.module.js';
 import { ReviewsModule } from './modules/reviews/reviews.module.js';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { PublicApiModule } from './modules/public-api/public-api.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60_000,
+        limit: 60,
+      },
+    ]),
     DatabaseModule,
     AuthModule,
     HotelsModule,
     ReviewCollectionModule,
     ReviewsModule,
+    PublicApiModule,
   ],
   controllers: [AppController],
   providers: [AppService],

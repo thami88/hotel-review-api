@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotel review integration demo</title>
+
+    <style>
+      #hotel-reviews {
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+      }
+
+      #review-list {
+        padding: 0;
+        list-style: none;
+      }
+
+      #review-list li {
+        margin-top: 16px;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+      }
+
+      #review-list p {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="hotel-reviews">
+      <h1>Guest reviews</h1>
+      <p id="review-summary" role="status">Loading reviews…</p>
+      <ul id="review-list"></ul>
+      <button id="refresh-reviews" type="button">Refresh reviews</button>
+    </section>
+
+    <script type="module">
+      const apiOrigin = "http://localhost:4000";
+      const hotelId = "247619f5-6293-4f26-bf6d-623965cf3f15"; // PASTE_HOTEL_UUID
+
+      const summaryElement = document.getElementById("review-summary");
+      const listElement = document.getElementById("review-list");
+      const refreshButton = document.getElementById("refresh-reviews");
+
+      async function loadReviews() {
+        refreshButton.disabled = true;
+        summaryElement.textContent = "Loading reviews…";
+        listElement.replaceChildren();
+
+        try {
+          const url = new URL(
+            `/v1/public/hotels/${encodeURIComponent(hotelId)}/reviews`,
+            apiOrigin,
+          );
+
+          url.searchParams.set("limit", "5");
+
+          const response = await fetch(url, {
+            credentials: "omit",
+            cache: "no-store",
+          });
+
+          if (!response.ok) {
+            throw new Error("Reviews unavailable");
+          }
+
+          const data = await response.json();
+          const summary = data.summary;
+
+          summaryElement.textContent =
+            summary.averageRating === null
+              ? "No published reviews yet."
+              : `${summary.averageRating.toFixed(2)} / 5 from ` +
+                `${summary.reviewCount} published reviews`;
+
+          for (const review of data.items) {
+            const item = document.createElement("li");
+
+            const author = document.createElement("strong");
+            author.textContent = review.displayName;
+
+            const rating = document.createElement("p");
+            rating.textContent = `${review.rating} / 5 stars`;
+
+            const comment = document.createElement("p");
+            comment.textContent = review.comment;
+
+            item.append(author, rating, comment);
+            listElement.append(item);
+          }
+        } catch {
+          summaryElement.textContent =
+            "Reviews are temporarily unavailable. Please try again.";
+        } finally {
+          refreshButton.disabled = false;
+        }
+      }
+
+      refreshButton.addEventListener("click", loadReviews);
+      void loadReviews();
+    </script>
+  </body>
+</html>
