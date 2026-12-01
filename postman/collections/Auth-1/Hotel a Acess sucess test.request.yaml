@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: http://localhost:4000/v1/hotels/247619f5-6293-4f26-bf6d-623965cf3f15/access
+method: GET
+order: 4000

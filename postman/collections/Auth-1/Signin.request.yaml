@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: http://localhost:4000/api/auth/sign-in/email
+method: POST
+headers:
+  Origin: http://localhost:3000
+body:
+  type: json
+  content: |-
+    {
+        // for hotel admin
+    //   "email": "hotel-a@example.test",
+    //   "password": "admin123@werwew"
+
+    "password": "super@example.test"
+    }
+order: 2000
