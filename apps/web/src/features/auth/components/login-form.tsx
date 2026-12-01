@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { authClient } from "@/lib/auth-client";
+import { invitationTokenFromHash } from "@/lib/invitation-links";
 
 export function LoginForm() {
   const [error, setError] = useState("");
@@ -37,7 +38,17 @@ export function LoginForm() {
       }
 
       // Start a fresh server-rendered page with the new cookie.
-      window.location.replace("/dashboard");
+      // window.location.replace("/dashboard");
+      const invitationToken = invitationTokenFromHash(
+        window.location.hash,
+        "invite",
+      );
+
+      window.location.replace(
+        invitationToken
+          ? `/join#token=${encodeURIComponent(invitationToken)}`
+          : "/dashboard",
+      );
     } catch {
       setError("Unable to reach the server. Please try again.");
     } finally {

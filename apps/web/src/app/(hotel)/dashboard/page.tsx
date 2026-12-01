@@ -21,9 +21,20 @@ export default async function DashboardPage({
 
   return (
     <>
-      <h1 className="text-2xl font-semibold">
-        {user.platformRole === "SUPER_ADMIN" ? "All hotels" : "Your hotels"}
-      </h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold">
+          {user.platformRole === "SUPER_ADMIN" ? "All hotels" : "Your hotels"}
+        </h1>
+
+        {user.platformRole === "SUPER_ADMIN" && (
+          <Link
+            href="/admin/hotels/new"
+            className="rounded-lg border bg-white px-4 py-2 text-sm"
+          >
+            Add hotel
+          </Link>
+        )}
+      </div>
 
       <p className="mt-2 text-slate-600">
         Select a hotel to open its dashboard.
