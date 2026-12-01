@@ -1,0 +1,38 @@
+import Link from "next/link";
+
+import { apiGet } from "@/lib/api/server";
+import type { HotelSummary } from "@/lib/api-types";
+
+export const instant = false;
+
+export default async function HotelDashboardPage({
+  params,
+}: {
+  params: Promise<{ hotelId: string }>;
+}) {
+  const { hotelId } = await params;
+
+  const hotel = await apiGet<HotelSummary>(
+    `/hotels/${encodeURIComponent(hotelId)}`,
+  );
+
+  return (
+    <>
+      <Link href="/dashboard" className="text-sm underline">
+        Back to hotels
+      </Link>
+
+      <h1 className="mt-5 text-3xl font-semibold">{hotel.name}</h1>
+
+      <p className="mt-2 text-slate-600">Hotel dashboard</p>
+
+      <section className="mt-8 rounded-xl border bg-white p-6">
+        <h2 className="font-semibold">Guest reviews</h2>
+
+        <p className="mt-2 text-slate-600">
+          Review collection and moderation will appear here once configured.
+        </p>
+      </section>
+    </>
+  );
+}

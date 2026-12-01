@@ -1,9 +1,15 @@
 import type { NextConfig } from "next";
 
+const backendOrigin = process.env.BACKEND_ORIGIN?.replace(/\/+$/, "");
+
+if (!backendOrigin) {
+  throw new Error("BACKEND_ORIGIN is required");
+}
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +17,19 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/auth/:path*",
+        destination: `${backendOrigin}/api/auth/:path*`,
+      },
+      {
+        source: "/api/backend/:path*",
+        destination: `${backendOrigin}/v1/:path*`,
+      },
+    ];
   },
 };
 

@@ -4,6 +4,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { HotelsModule } from './modules/hotels/hotels.module.js';
 
 @Module({
   imports: [
@@ -11,7 +12,8 @@ import { AuthModule } from './modules/auth/auth.module.js';
       isGlobal: true,
     }),
     DatabaseModule,
-    AuthModule
+    AuthModule,
+    HotelsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
