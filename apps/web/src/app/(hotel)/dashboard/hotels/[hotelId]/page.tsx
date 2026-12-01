@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { apiGet } from "@/lib/api/server";
 import type { HotelSummary } from "@/lib/api-types";
+import { CreateInvitation } from "@/features/invitations/components/create-invitation";
 
 export const instant = false;
 
@@ -25,6 +26,12 @@ export default async function HotelDashboardPage({
       <h1 className="mt-5 text-3xl font-semibold">{hotel.name}</h1>
 
       <p className="mt-2 text-slate-600">Hotel dashboard</p>
+
+      {hotel.isActive && !hotel.deletedAt && (
+        <div className="mt-8">
+          <CreateInvitation hotelId={hotel.id} />
+        </div>
+      )}
 
       <section className="mt-8 rounded-xl border bg-white p-6">
         <h2 className="font-semibold">Guest reviews</h2>

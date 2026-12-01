@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { HotelsModule } from './modules/hotels/hotels.module.js';
+import { ReviewCollectionModule } from './modules/review-collection/review-collection.module.js';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { HotelsModule } from './modules/hotels/hotels.module.js';
     DatabaseModule,
     AuthModule,
     HotelsModule,
+    ReviewCollectionModule
   ],
   controllers: [AppController],
   providers: [AppService],
