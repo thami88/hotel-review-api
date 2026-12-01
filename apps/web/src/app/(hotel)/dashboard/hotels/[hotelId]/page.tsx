@@ -37,8 +37,15 @@ export default async function HotelDashboardPage({
         <h2 className="font-semibold">Guest reviews</h2>
 
         <p className="mt-2 text-slate-600">
-          Review collection and moderation will appear here once configured.
+          View guest feedback, moderate reviews, and check their history.
         </p>
+
+        <Link
+          href={`/dashboard/hotels/${hotel.id}/reviews`}
+          className="mt-4 inline-block rounded-lg border px-4 py-2 hover:bg-slate-50"
+        >
+          Manage reviews
+        </Link>
       </section>
     </>
   );
