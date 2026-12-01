@@ -9,6 +9,7 @@ import { ReviewCollectionModule } from './modules/review-collection/review-colle
 import { ReviewsModule } from './modules/reviews/reviews.module.js';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { PublicApiModule } from './modules/public-api/public-api.module.js';
+import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
 
 @Module({
   imports: [
@@ -27,6 +28,7 @@ import { PublicApiModule } from './modules/public-api/public-api.module.js';
     ReviewCollectionModule,
     ReviewsModule,
     PublicApiModule,
+    OnboardingModule
   ],
   controllers: [AppController],
   providers: [AppService],
