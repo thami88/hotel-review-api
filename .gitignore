@@ -12,3 +12,6 @@ coverage/
 !.env.example
 
 apps/api/src/generated/prisma/
+
+**/playwright-report/
+**/e2e-results/

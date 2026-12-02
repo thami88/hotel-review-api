@@ -6,7 +6,10 @@
     "dev": "pnpm --parallel --filter @hotel/web --filter @hotel/api run dev",
     "dev:web": "pnpm --filter @hotel/web dev",
     "dev:api": "pnpm --filter @hotel/api dev",
-    "build": "pnpm -r run build"
+    "build": "pnpm -r run build",
+    "test:e2e": "node apps/api/test/e2e/run.mjs",
+    "test:e2e:headed": "node apps/api/test/e2e/run.mjs --headed",
+    "test:e2e:report": "pnpm --filter @hotel/api exec playwright show-report"
   },
-  "packageManager": "pnpm@12.18.0"
+  "packageManager": "pnpm@12.25.1"
 }
