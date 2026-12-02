@@ -38,6 +38,15 @@ export default async function HotelDashboardPage({
         </Link>
       )}
 
+      <br/>
+
+      <Link
+        href={`/dashboard/hotels/${hotel.id}/audit-log`}
+        className="underline"
+      >
+        View audit log
+      </Link>
+
       {hotel.isActive && !hotel.deletedAt && (
         <div className="mt-8">
           <CreateInvitation hotelId={hotel.id} />

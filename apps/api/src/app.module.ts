@@ -11,6 +11,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { PublicApiModule } from './modules/public-api/public-api.module.js';
 import { OnboardingModule } from './modules/onboarding/onboarding.module.js';
 import { AccessManagementModule } from './modules/access-management/access-management.module.js';
+import { AuditLogModule } from './modules/audit-log/audit-log.module.js';
 
 @Module({
   imports: [
@@ -30,7 +31,8 @@ import { AccessManagementModule } from './modules/access-management/access-manag
     ReviewsModule,
     PublicApiModule,
     OnboardingModule,
-    AccessManagementModule
+    AccessManagementModule,
+    AuditLogModule
   ],
   controllers: [AppController],
   providers: [AppService],
